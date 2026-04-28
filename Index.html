@@ -1,0 +1,875 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <base target="_top">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    :root { color-scheme: light; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: #243047;
+      background:
+        linear-gradient(90deg, rgba(255, 214, 232, 0.35) 1px, transparent 1px),
+        linear-gradient(180deg, rgba(177, 227, 255, 0.35) 1px, transparent 1px),
+        linear-gradient(135deg, #fff7fb 0%, #e9f8ff 46%, #fff7cf 100%);
+      background-size: 28px 28px, 28px 28px, 100% 100%;
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 20px 16px 72px; }
+    .panel {
+      background: rgba(255,255,255,.92);
+      border: 1px solid rgba(255,255,255,.8);
+      border-radius: 14px;
+      box-shadow: 0 16px 45px rgba(236,72,153,.12);
+      padding: 18px;
+    }
+    .hidden { display: none !important; }
+    .grid { display: grid; gap: 14px; }
+    .hero { min-height: calc(100vh - 40px); align-items: center; }
+    .hero-grid { display: grid; gap: 18px; }
+    .cards-2 { display: grid; gap: 14px; }
+    .stats { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+    .stat { border-radius: 14px; padding: 14px; background: #fff; border: 1px solid #fde2ef; }
+    .stat h4 { margin: 0; font-size: 13px; color: #64748b; }
+    .stat strong { display: block; margin-top: 6px; font-size: 28px; color: #111827; }
+    .field, select, textarea, input {
+      width: 100%;
+      border: 1px solid #fbcfe8;
+      border-radius: 12px;
+      padding: 11px 12px;
+      font: inherit;
+      background: rgba(255,255,255,.96);
+      color: inherit;
+    }
+    textarea { min-height: 120px; resize: vertical; }
+    button {
+      border: 0;
+      border-radius: 12px;
+      padding: 11px 14px;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .primary {
+      background: linear-gradient(90deg,#ec4899,#fb7185,#fdba74);
+      color: white;
+    }
+    .soft {
+      background: white;
+      color: #0369a1;
+      border: 1px solid #bae6fd;
+    }
+    .ghost {
+      background: #f8fafc;
+      color: #475569;
+      border: 1px solid #e2e8f0;
+    }
+    .tabs { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 10px; }
+    .tab.active { background: linear-gradient(90deg,#ec4899,#fb7185,#fdba74); color: white; }
+    .tab { background: rgba(255,255,255,.92); color: #475569; border: 1px solid #fbcfe8; }
+    .section { display: none; }
+    .section.active { display: block; }
+    .row { display: flex; gap: 12px; flex-wrap: wrap; }
+    .row > * { flex: 1 1 180px; }
+    .title-eyebrow { margin: 0 0 10px; color: #0d9488; font-size: 14px; font-weight: 700; }
+    h1,h2,h3,p { margin-top: 0; }
+    h1 { font-size: clamp(34px, 7vw, 60px); line-height: 1.05; margin-bottom: 10px; }
+    h2 { font-size: 26px; margin-bottom: 10px; }
+    h3 { font-size: 20px; margin-bottom: 10px; }
+    .muted { color: #64748b; }
+    .list { display: grid; gap: 12px; }
+    .card {
+      background: rgba(255,255,255,.9);
+      border: 1px solid #fde2ef;
+      border-radius: 14px;
+      padding: 14px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid transparent;
+    }
+    .pill.present, .pill.checked { background: #dcfce7; color: #166534; }
+    .pill.late { background: #fef3c7; color: #b45309; }
+    .pill.leave, .pill.submitted { background: #dbeafe; color: #1d4ed8; }
+    .pill.absent, .pill.missing { background: #ffe4e6; color: #be123c; }
+    .pill.pending { background: #e2e8f0; color: #475569; }
+    .student-grid, .assignment-grid { display: grid; gap: 12px; }
+    .status-row { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; margin-top: 12px; }
+    .stack { display: grid; gap: 12px; }
+    .file-list a { color: #db2777; text-decoration: none; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+    .notice { padding: 10px 12px; border-radius: 12px; background: #fef3c7; color: #92400e; display: none; }
+    .notice.show { display: block; }
+    .empty { color: #94a3b8; font-size: 14px; }
+    @media (min-width: 900px) {
+      .hero-grid { grid-template-columns: 1.1fr 0.9fr; }
+      .cards-2 { grid-template-columns: repeat(2,minmax(0,1fr)); }
+      .student-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+      .assignment-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+      .stats { grid-template-columns: repeat(4,minmax(0,1fr)); }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <main id="portal" class="hero">
+      <section class="hero-grid">
+        <div>
+          <p class="title-eyebrow">ระบบธุรการชั้นเรียน</p>
+          <h1 id="schoolName">โรงเรียนไทยรัฐวิทยา๔๒</h1>
+          <p class="muted" id="schoolMeta">ปีการศึกษา 2569</p>
+        </div>
+        <div class="cards-2">
+          <button class="panel" type="button" onclick="showTeacherLogin()">
+            <p class="title-eyebrow" style="color:#db2777;">สำหรับครู</p>
+            <h2>เข้าสู่ระบบเพื่อแก้ไขข้อมูล</h2>
+            <p class="muted">เช็กชื่อ บันทึกคะแนน ออมเงิน โฮมรูม ติดตามงาน และอัปโหลดไฟล์ขึ้น Google Drive</p>
+          </button>
+          <button class="panel" type="button" onclick="showStudentPortal()">
+            <p class="title-eyebrow" style="color:#0284c7;">สำหรับนักเรียน</p>
+            <h2>ตรวจสอบข้อมูลของตนเอง</h2>
+            <p class="muted">ค้นหาด้วยชื่อหรือเลขที่ เพื่อดูการมาเรียน คะแนน การออมเงิน และงานของตัวเอง</p>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <section id="teacherLoginView" class="panel hidden">
+      <button class="soft" type="button" onclick="goHome()">กลับหน้าแรก</button>
+      <div style="height:12px;"></div>
+      <p class="title-eyebrow" style="color:#db2777;">สำหรับครู</p>
+      <h2>เข้าสู่ระบบครู</h2>
+      <label>รหัสผ่านครู
+        <input id="teacherPassword" class="field" type="password" placeholder="กรอกรหัสผ่าน">
+      </label>
+      <div style="height:12px;"></div>
+      <button class="primary" type="button" onclick="loginTeacher()">เข้าสู่ระบบ</button>
+      <p id="loginMessage" class="muted" style="margin-top:12px;"></p>
+    </section>
+
+    <section id="teacherApp" class="hidden stack">
+      <div class="panel">
+        <div class="topbar">
+          <div>
+            <p class="title-eyebrow">ฝั่งครู</p>
+            <h2 id="teacherHeading">โรงเรียนไทยรัฐวิทยา๔๒</h2>
+            <p class="muted" id="classroomMeta"></p>
+          </div>
+          <button class="soft" type="button" onclick="goHome()">ออกจากระบบ</button>
+        </div>
+        <div class="row">
+          <label>ห้องเรียน
+            <select id="teacherClassroomSelect" onchange="loadTeacherBundle()"></select>
+          </label>
+          <label>ค้นหานักเรียน
+            <input id="teacherStudentSearch" class="field" placeholder="ชื่อ เลขที่ หรือห้อง" oninput="renderStudentsTab()">
+          </label>
+        </div>
+      </div>
+
+      <div id="teacherNotice" class="notice"></div>
+
+      <div class="panel">
+        <div class="tabs">
+          <button class="tab active" data-tab="dashboard" onclick="switchTeacherTab('dashboard')">Dashboard</button>
+          <button class="tab" data-tab="students" onclick="switchTeacherTab('students')">นักเรียน</button>
+          <button class="tab" data-tab="attendance" onclick="switchTeacherTab('attendance')">เช็กชื่อ</button>
+          <button class="tab" data-tab="scores" onclick="switchTeacherTab('scores')">คะแนน</button>
+          <button class="tab" data-tab="savings" onclick="switchTeacherTab('savings')">ออมเงิน</button>
+          <button class="tab" data-tab="homeroom" onclick="switchTeacherTab('homeroom')">โฮมรูม</button>
+          <button class="tab" data-tab="assignments" onclick="switchTeacherTab('assignments')">ติดตามงาน</button>
+        </div>
+      </div>
+
+      <div id="teacherSections" class="stack">
+        <section id="section-dashboard" class="section active panel">
+          <h3>ภาพรวม</h3>
+          <div id="dashboardStats" class="stats"></div>
+        </section>
+
+        <section id="section-students" class="section panel">
+          <h3>รายชื่อนักเรียน</h3>
+          <div id="studentsList" class="student-grid"></div>
+        </section>
+
+        <section id="section-attendance" class="section panel">
+          <div class="topbar">
+            <div>
+              <h3>เช็กชื่อรายวัน</h3>
+              <p class="muted">กด “มาทั้งหมด” ได้ในคลิกเดียว แล้วค่อยแก้รายคน</p>
+            </div>
+            <button class="primary" type="button" onclick="markAllPresent()">มาทั้งหมด</button>
+          </div>
+          <div class="row">
+            <label>วันที่
+              <input id="attendanceDate" class="field" type="date" onchange="renderAttendanceTab()">
+            </label>
+          </div>
+          <div id="attendanceList" class="student-grid" style="margin-top:12px;"></div>
+          <div style="height:12px;"></div>
+          <button class="primary" type="button" onclick="saveAttendance()">บันทึกการเช็กชื่อ</button>
+        </section>
+
+        <section id="section-scores" class="section panel">
+          <h3>บันทึกคะแนน</h3>
+          <div id="scoresList" class="student-grid"></div>
+          <div style="height:12px;"></div>
+          <button class="primary" type="button" onclick="saveScores()">บันทึกคะแนน</button>
+        </section>
+
+        <section id="section-savings" class="section panel">
+          <h3>ออมเงิน</h3>
+          <div class="row">
+            <label>วันที่
+              <input id="savingDate" class="field" type="date" onchange="renderSavingsTab()">
+            </label>
+          </div>
+          <div id="savingsList" class="student-grid" style="margin-top:12px;"></div>
+          <div style="height:12px;"></div>
+          <button class="primary" type="button" onclick="saveSavings()">บันทึกการออม</button>
+        </section>
+
+        <section id="section-homeroom" class="section panel">
+          <h3>บันทึกโฮมรูม</h3>
+          <div class="row">
+            <label>วันที่
+              <input id="homeroomDate" class="field" type="date">
+            </label>
+            <label>หัวข้อ
+              <input id="homeroomTopic" class="field" placeholder="หัวข้อโฮมรูม">
+            </label>
+          </div>
+          <div style="height:12px;"></div>
+          <label>บันทึกรายละเอียด
+            <textarea id="homeroomNote" class="field" placeholder="สรุปสิ่งที่พูดคุยหรือกิจกรรม"></textarea>
+          </label>
+          <div style="height:12px;"></div>
+          <label>แนบรูป/ไฟล์ขึ้น Drive
+            <input id="homeroomFiles" class="field" type="file" multiple>
+          </label>
+          <div style="height:12px;"></div>
+          <button class="primary" type="button" onclick="saveHomeroom()">บันทึกโฮมรูม</button>
+          <div style="height:16px;"></div>
+          <div id="homeroomHistory" class="list"></div>
+        </section>
+
+        <section id="section-assignments" class="section panel">
+          <h3>ติดตามงานนักเรียน</h3>
+          <div class="row">
+            <label>รายวิชา
+              <select id="assignmentSubject" onchange="syncAssignmentTeacher()"></select>
+            </label>
+            <label>ครูผู้สั่งงาน
+              <input id="assignmentTeacher" class="field" placeholder="ชื่อครูผู้สั่งงาน">
+            </label>
+          </div>
+          <div style="height:12px;"></div>
+          <div class="row">
+            <label>ชื่องาน
+              <input id="assignmentTitle" class="field" placeholder="ชื่อใบงาน/การบ้าน">
+            </label>
+            <label>กำหนดส่ง
+              <input id="assignmentDueDate" class="field" type="date">
+            </label>
+          </div>
+          <div style="height:12px;"></div>
+          <label>รายละเอียดงาน
+            <textarea id="assignmentDescription" class="field" placeholder="คำอธิบายงาน"></textarea>
+          </label>
+          <div style="height:12px;"></div>
+          <div class="row">
+            <label>ลิงก์งาน
+              <input id="assignmentLink" class="field" placeholder="https://...">
+            </label>
+            <label>แนบไฟล์ขึ้น Drive
+              <input id="assignmentFiles" class="field" type="file" multiple>
+            </label>
+          </div>
+          <div style="height:12px;"></div>
+          <button class="primary" type="button" onclick="saveAssignment()">บันทึกงาน</button>
+          <div style="height:16px;"></div>
+          <div id="assignmentList" class="assignment-grid"></div>
+        </section>
+      </div>
+    </section>
+
+    <section id="studentApp" class="hidden stack">
+      <div class="panel">
+        <div class="topbar">
+          <div>
+            <p class="title-eyebrow" style="color:#0284c7;">สำหรับนักเรียน</p>
+            <h2>ตรวจสอบข้อมูลของตนเอง</h2>
+          </div>
+          <button class="soft" type="button" onclick="goHome()">กลับหน้าแรก</button>
+        </div>
+        <label>ค้นหานักเรียน
+          <input id="studentSearch" class="field" placeholder="ชื่อหรือเลขที่" oninput="renderStudentSearch()">
+        </label>
+        <div style="height:12px;"></div>
+        <div id="studentSearchResults" class="list"></div>
+      </div>
+      <div id="studentDetail"></div>
+    </section>
+  </div>
+
+  <script>
+    const state = {
+      bootstrap: null,
+      teacher: {
+        classroomKey: '',
+        bundle: null,
+        activeTab: 'dashboard'
+      }
+    };
+
+    document.getElementById('attendanceDate').value = todayString();
+    document.getElementById('savingDate').value = todayString();
+    document.getElementById('homeroomDate').value = todayString();
+    document.getElementById('assignmentDueDate').value = todayString();
+
+    runServer(initApp).getBootstrapData();
+
+    function initApp(data) {
+      state.bootstrap = data;
+      document.getElementById('schoolName').textContent = data.schoolName;
+      document.getElementById('schoolMeta').textContent = 'ปีการศึกษา ' + data.academicYear;
+      const select = document.getElementById('teacherClassroomSelect');
+      select.innerHTML = data.classrooms.map(function(item) {
+        return '<option value="' + escapeHtml(item.classroom_key) + '">' + escapeHtml(item.classroom_label) + '</option>';
+      }).join('');
+      state.teacher.classroomKey = data.defaultClassroomKey;
+      renderStudentSearch();
+    }
+
+    function showTeacherLogin() {
+      hideAll();
+      document.getElementById('teacherLoginView').classList.remove('hidden');
+    }
+
+    function showStudentPortal() {
+      hideAll();
+      document.getElementById('studentApp').classList.remove('hidden');
+    }
+
+    function goHome() {
+      hideAll();
+      document.getElementById('portal').classList.remove('hidden');
+    }
+
+    function hideAll() {
+      ['portal', 'teacherLoginView', 'teacherApp', 'studentApp'].forEach(function(id) {
+        document.getElementById(id).classList.add('hidden');
+      });
+    }
+
+    function loginTeacher() {
+      const password = document.getElementById('teacherPassword').value;
+      runServer(function(ok) {
+        if (!ok) {
+          document.getElementById('loginMessage').textContent = 'รหัสผ่านไม่ถูกต้อง';
+          return;
+        }
+        hideAll();
+        document.getElementById('teacherApp').classList.remove('hidden');
+        loadTeacherBundle();
+      }).verifyTeacherPassword(password);
+    }
+
+    function loadTeacherBundle() {
+      state.teacher.classroomKey = document.getElementById('teacherClassroomSelect').value || state.teacher.classroomKey;
+      runServer(function(bundle) {
+        state.teacher.bundle = bundle;
+        document.getElementById('teacherHeading').textContent = state.bootstrap.schoolName;
+        document.getElementById('classroomMeta').textContent =
+          bundle.classroom.classroom_label + ' • ครูประจำชั้น: ' + (bundle.classroom.homeroom_teachers || '-');
+        renderDashboard();
+        renderStudentsTab();
+        renderAttendanceTab();
+        renderScoresTab();
+        renderSavingsTab();
+        renderHomeroomTab();
+        renderAssignmentsTab();
+      }).getClassroomBundle(state.teacher.classroomKey);
+    }
+
+    function switchTeacherTab(tab) {
+      state.teacher.activeTab = tab;
+      document.querySelectorAll('.tab').forEach(function(button) {
+        button.classList.toggle('active', button.dataset.tab === tab);
+      });
+      document.querySelectorAll('.section').forEach(function(section) {
+        section.classList.toggle('active', section.id === 'section-' + tab);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderDashboard() {
+      const dashboard = state.teacher.bundle.dashboard;
+      const cards = [
+        ['นักเรียน', dashboard.studentCount],
+        ['มาเรียน', dashboard.present],
+        ['สาย', dashboard.late],
+        ['ลา', dashboard.leave],
+        ['ขาด', dashboard.absent],
+        ['คะแนนเฉลี่ย', dashboard.averageScore],
+        ['งานค้าง', dashboard.pendingTasks]
+      ];
+      document.getElementById('dashboardStats').innerHTML = cards.map(function(item) {
+        return '<div class="stat"><h4>' + escapeHtml(String(item[0])) + '</h4><strong>' + escapeHtml(String(item[1])) + '</strong></div>';
+      }).join('');
+    }
+
+    function renderStudentsTab() {
+      const query = (document.getElementById('teacherStudentSearch').value || '').toLowerCase();
+      const students = state.teacher.bundle.students.filter(function(student) {
+        const haystack = [
+          student.student_no,
+          student.prefix,
+          student.first_name,
+          student.last_name,
+          student.nickname,
+          student.classroom_label
+        ].join(' ').toLowerCase();
+        return !query || haystack.indexOf(query) !== -1;
+      });
+
+      document.getElementById('studentsList').innerHTML = students.length ? students.map(function(student) {
+        return [
+          '<article class="card">',
+          '<p class="muted">เลขที่ ' + escapeHtml(student.student_no) + '</p>',
+          '<h3>' + escapeHtml((student.prefix || '') + student.first_name + ' ' + student.last_name) + '</h3>',
+          '<p class="muted">' + escapeHtml(student.classroom_label || '') + '</p>',
+          '<p class="muted">ผู้ปกครอง: ' + escapeHtml(student.parent_name || '-') + ' • โทร: ' + escapeHtml(student.parent_phone || '-') + '</p>',
+          '</article>'
+        ].join('');
+      }).join('') : '<p class="empty">ไม่พบนักเรียน</p>';
+    }
+
+    function renderAttendanceTab() {
+      const date = document.getElementById('attendanceDate').value;
+      const records = state.teacher.bundle.attendance.filter(function(item) {
+        return item.attendance_date === date;
+      });
+      const statuses = {
+        present: 'มา',
+        late: 'สาย',
+        leave: 'ลา',
+        absent: 'ขาด'
+      };
+
+      document.getElementById('attendanceList').innerHTML = state.teacher.bundle.students.map(function(student) {
+        const record = records.find(function(item) { return item.student_id === student.student_id; });
+        const current = record ? record.status : 'present';
+        return [
+          '<article class="card">',
+          '<p class="muted">เลขที่ ' + escapeHtml(student.student_no) + '</p>',
+          '<h3>' + escapeHtml(student.first_name + ' ' + student.last_name) + '</h3>',
+          '<div class="status-row">',
+          ['present', 'late', 'leave', 'absent'].map(function(status) {
+            const active = current === status ? 'primary' : 'ghost';
+            return '<button class="' + active + '" type="button" onclick="setAttendanceStatus(\'' + student.student_id + '\', \'' + status + '\')">' + statuses[status] + '</button>';
+          }).join(''),
+          '</div>',
+          '<label style="display:block;margin-top:12px;">หมายเหตุ',
+          '<input class="field" data-att-note="' + student.student_id + '" value="' + escapeHtml(record ? (record.note || '') : '') + '">',
+          '</label>',
+          '</article>'
+        ].join('');
+      }).join('');
+    }
+
+    function setAttendanceStatus(studentId, status) {
+      state.teacher.bundle.attendance = state.teacher.bundle.attendance.filter(function(item) {
+        return !(item.student_id === studentId && item.attendance_date === document.getElementById('attendanceDate').value);
+      });
+      state.teacher.bundle.attendance.push({
+        student_id: studentId,
+        attendance_date: document.getElementById('attendanceDate').value,
+        status: status,
+        note: getAttendanceNote(studentId)
+      });
+      renderAttendanceTab();
+    }
+
+    function getAttendanceNote(studentId) {
+      const input = document.querySelector('[data-att-note="' + studentId + '"]');
+      return input ? input.value : '';
+    }
+
+    function markAllPresent() {
+      runServer(function(bundle) {
+        state.teacher.bundle = bundle;
+        renderAttendanceTab();
+        renderDashboard();
+        showNotice('ตั้งสถานะมาทั้งหมดเรียบร้อยแล้ว');
+      }).markAllPresent(state.teacher.classroomKey, document.getElementById('attendanceDate').value);
+    }
+
+    function saveAttendance() {
+      const payload = state.teacher.bundle.students.map(function(student) {
+        const current = state.teacher.bundle.attendance.find(function(item) {
+          return item.student_id === student.student_id && item.attendance_date === document.getElementById('attendanceDate').value;
+        }) || { status: 'present', note: '' };
+        return {
+          student_id: student.student_id,
+          status: current.status,
+          note: getAttendanceNote(student.student_id)
+        };
+      });
+      runServer(function(bundle) {
+        state.teacher.bundle = bundle;
+        renderAttendanceTab();
+        renderDashboard();
+        showNotice('บันทึกการเช็กชื่อเรียบร้อยแล้ว');
+      }).saveAttendance(state.teacher.classroomKey, document.getElementById('attendanceDate').value, payload);
+    }
+
+    function renderScoresTab() {
+      const scores = state.teacher.bundle.scores;
+      document.getElementById('scoresList').innerHTML = state.teacher.bundle.students.map(function(student) {
+        const score = scores.find(function(item) { return item.student_id === student.student_id; }) || {};
+        return [
+          '<article class="card">',
+          '<p class="muted">เลขที่ ' + escapeHtml(student.student_no) + '</p>',
+          '<h3>' + escapeHtml(student.first_name + ' ' + student.last_name) + '</h3>',
+          '<div class="row">',
+          scoreInput_(student.student_id, 'assignment', 'เก็บ', score.assignment || 0),
+          scoreInput_(student.student_id, 'midterm', 'กลางภาค', score.midterm || 0),
+          scoreInput_(student.student_id, 'final_exam', 'ปลายภาค', score.final_exam || 0),
+          '</div>',
+          '<p style="margin-top:12px;"><span class="pill checked">รวม ' + escapeHtml(String(score.total || 0)) + ' • เกรด ' + escapeHtml(score.grade || '-') + '</span></p>',
+          '</article>'
+        ].join('');
+      }).join('');
+    }
+
+    function scoreInput_(studentId, key, label, value) {
+      return '<label>' + label + '<input class="field" type="number" min="0" data-score="' + studentId + '" data-key="' + key + '" value="' + escapeHtml(String(value)) + '"></label>';
+    }
+
+    function saveScores() {
+      const payload = state.teacher.bundle.students.map(function(student) {
+        return {
+          student_id: student.student_id,
+          assignment: getNumberField_(student.student_id, 'assignment'),
+          midterm: getNumberField_(student.student_id, 'midterm'),
+          final_exam: getNumberField_(student.student_id, 'final_exam')
+        };
+      });
+      runServer(function(bundle) {
+        state.teacher.bundle = bundle;
+        renderScoresTab();
+        renderDashboard();
+        showNotice('บันทึกคะแนนเรียบร้อยแล้ว');
+      }).saveScores(state.teacher.classroomKey, payload);
+    }
+
+    function getNumberField_(studentId, key) {
+      const input = document.querySelector('[data-score="' + studentId + '"][data-key="' + key + '"]');
+      return input ? Number(input.value || 0) : 0;
+    }
+
+    function renderSavingsTab() {
+      const date = document.getElementById('savingDate').value;
+      const records = state.teacher.bundle.savings.filter(function(item) {
+        return item.saving_date === date;
+      });
+      document.getElementById('savingsList').innerHTML = state.teacher.bundle.students.map(function(student) {
+        const record = records.find(function(item) { return item.student_id === student.student_id; }) || {};
+        return [
+          '<article class="card">',
+          '<p class="muted">เลขที่ ' + escapeHtml(student.student_no) + '</p>',
+          '<h3>' + escapeHtml(student.first_name + ' ' + student.last_name) + '</h3>',
+          '<div class="row">',
+          '<label>จำนวนเงิน<input class="field" type="number" min="0" data-saving="' + student.student_id + '" value="' + escapeHtml(String(record.amount || 0)) + '"></label>',
+          '<label>หมายเหตุ<input class="field" data-saving-note="' + student.student_id + '" value="' + escapeHtml(record.note || '') + '"></label>',
+          '</div>',
+          '</article>'
+        ].join('');
+      }).join('');
+    }
+
+    function saveSavings() {
+      const payload = state.teacher.bundle.students.map(function(student) {
+        return {
+          student_id: student.student_id,
+          amount: Number((document.querySelector('[data-saving="' + student.student_id + '"]') || {}).value || 0),
+          note: (document.querySelector('[data-saving-note="' + student.student_id + '"]') || {}).value || ''
+        };
+      });
+      runServer(function(bundle) {
+        state.teacher.bundle = bundle;
+        renderSavingsTab();
+        showNotice('บันทึกการออมเรียบร้อยแล้ว');
+      }).saveSavings(state.teacher.classroomKey, document.getElementById('savingDate').value, payload);
+    }
+
+    function renderHomeroomTab() {
+      document.getElementById('homeroomHistory').innerHTML = state.teacher.bundle.homeroom.length
+        ? state.teacher.bundle.homeroom.map(function(item) {
+            const imageUrls = parseJsonArray_(item.image_urls);
+            const fileUrls = parseJsonArray_(item.file_urls);
+            return [
+              '<article class="card">',
+              '<p class="muted">' + escapeHtml(item.homeroom_date) + '</p>',
+              '<h3>' + escapeHtml(item.topic || '-') + '</h3>',
+              '<p class="muted">' + escapeHtml(item.note || '') + '</p>',
+              imageUrls.length ? '<div class="file-list">' + imageUrls.map(linkLine_).join('<br>') + '</div>' : '',
+              fileUrls.length ? '<div class="file-list" style="margin-top:8px;">' + fileUrls.map(linkLine_).join('<br>') + '</div>' : '',
+              '</article>'
+            ].join('');
+          }).join('')
+        : '<p class="empty">ยังไม่มีบันทึกโฮมรูม</p>';
+    }
+
+    async function saveHomeroom() {
+      const uploads = await uploadSelectedFiles_('homeroomFiles', 'homeroom', '');
+      const imageUrls = uploads.filter(function(file) { return String(file.mime_type || '').indexOf('image/') === 0; }).map(function(file) { return file.file_url; });
+      const fileUrls = uploads.filter(function(file) { return String(file.mime_type || '').indexOf('image/') !== 0; }).map(function(file) { return file.file_url; });
+      const payload = {
+        classroom_key: state.teacher.classroomKey,
+        homeroom_date: document.getElementById('homeroomDate').value,
+        topic: document.getElementById('homeroomTopic').value,
+        note: document.getElementById('homeroomNote').value,
+        image_urls: imageUrls,
+        file_urls: fileUrls
+      };
+      runServer(function(bundle) {
+        state.teacher.bundle = bundle;
+        document.getElementById('homeroomTopic').value = '';
+        document.getElementById('homeroomNote').value = '';
+        document.getElementById('homeroomFiles').value = '';
+        renderHomeroomTab();
+        showNotice('บันทึกโฮมรูมเรียบร้อยแล้ว');
+      }).saveHomeroomEntry(payload);
+    }
+
+    function renderAssignmentsTab() {
+      const subjectSelect = document.getElementById('assignmentSubject');
+      subjectSelect.innerHTML = '<option value="">เลือกวิชา</option>' + state.teacher.bundle.subjects.map(function(item) {
+        return '<option value="' + escapeHtml(item.subject_name) + '" data-teacher="' + escapeHtml(item.teacher_name || '') + '">' + escapeHtml(item.subject_name) + '</option>';
+      }).join('');
+      document.getElementById('assignmentList').innerHTML = state.teacher.bundle.assignments.length
+        ? state.teacher.bundle.assignments.map(function(assignment) {
+            const progressRows = state.teacher.bundle.assignmentProgress.filter(function(item) {
+              return item.assignment_id === assignment.assignment_id;
+            });
+            const attachments = parseJsonArray_(assignment.attachment_urls);
+            return [
+              '<article class="card">',
+              '<p class="muted">' + escapeHtml(assignment.subject_name || '-') + ' • ' + escapeHtml(assignment.teacher_name || '-') + '</p>',
+              '<h3>' + escapeHtml(assignment.title || '-') + '</h3>',
+              '<p class="muted">กำหนดส่ง ' + escapeHtml(assignment.due_date || '-') + '</p>',
+              '<p class="muted">' + escapeHtml(assignment.description || '') + '</p>',
+              attachments.length ? '<div class="file-list">' + attachments.map(linkLine_).join('<br>') + '</div>' : '',
+              '<div class="status-row" style="margin-top:14px;">',
+              state.teacher.bundle.students.map(function(student) {
+                const found = progressRows.find(function(progress) { return progress.student_id === student.student_id; }) || { status: 'pending' };
+                return '<button class="' + statusButtonClass_(found.status) + '" type="button" onclick="cycleAssignmentStatus(\'' + assignment.assignment_id + '\', \'' + student.student_id + '\')">' + escapeHtml(student.student_no + ' ' + student.first_name) + ' • ' + statusLabel_(found.status) + '</button>';
+              }).join(''),
+              '</div>',
+              '</article>'
+            ].join('');
+          }).join('')
+        : '<p class="empty">ยังไม่มีงานในห้องนี้</p>';
+    }
+
+    function syncAssignmentTeacher() {
+      const select = document.getElementById('assignmentSubject');
+      const option = select.options[select.selectedIndex];
+      document.getElementById('assignmentTeacher').value = option ? option.dataset.teacher || '' : '';
+    }
+
+    async function saveAssignment() {
+      const uploads = await uploadSelectedFiles_('assignmentFiles', 'assignment', '');
+      const payload = {
+        classroom_key: state.teacher.classroomKey,
+        subject_name: document.getElementById('assignmentSubject').value,
+        teacher_name: document.getElementById('assignmentTeacher').value,
+        title: document.getElementById('assignmentTitle').value,
+        description: document.getElementById('assignmentDescription').value,
+        due_date: document.getElementById('assignmentDueDate').value,
+        link_url: document.getElementById('assignmentLink').value,
+        attachment_urls: uploads.map(function(file) { return file.file_url; })
+      };
+      runServer(function(bundle) {
+        state.teacher.bundle = bundle;
+        document.getElementById('assignmentTitle').value = '';
+        document.getElementById('assignmentDescription').value = '';
+        document.getElementById('assignmentLink').value = '';
+        document.getElementById('assignmentFiles').value = '';
+        renderAssignmentsTab();
+        renderDashboard();
+        showNotice('บันทึกงานและแนบไฟล์ขึ้น Drive เรียบร้อยแล้ว');
+      }).saveAssignment(payload);
+    }
+
+    function cycleAssignmentStatus(assignmentId, studentId) {
+      const order = ['pending', 'submitted', 'checked', 'missing'];
+      const found = state.teacher.bundle.assignmentProgress.find(function(item) {
+        return item.assignment_id === assignmentId && item.student_id === studentId;
+      }) || { status: 'pending' };
+      const next = order[(order.indexOf(found.status) + 1) % order.length];
+      const payload = [{
+        student_id: studentId,
+        status: next,
+        note: ''
+      }];
+      runServer(function(bundle) {
+        state.teacher.bundle = bundle;
+        renderAssignmentsTab();
+        renderDashboard();
+      }).saveAssignmentProgress(state.teacher.classroomKey, assignmentId, payload);
+    }
+
+    function renderStudentSearch() {
+      const query = document.getElementById('studentSearch').value || '';
+      runServer(function(rows) {
+        document.getElementById('studentSearchResults').innerHTML = rows.length
+          ? rows.map(function(student) {
+              return '<button class="panel" type="button" onclick="showStudentPortalDetail(\'' + student.student_id + '\')"><strong>' + escapeHtml(student.student_no + '. ' + student.first_name + ' ' + student.last_name) + '</strong><br><span class="muted">' + escapeHtml(student.classroom_label || '') + '</span></button>';
+            }).join('')
+          : (query ? '<p class="empty">ไม่พบนักเรียน</p>' : '');
+      }).searchStudents(query, '');
+    }
+
+    function showStudentPortalDetail(studentId) {
+      runServer(function(data) {
+        if (!data.student) return;
+        const attendanceSummary = summarizeAttendance_(data.attendance);
+        const savingTotal = data.savings.reduce(function(sum, item) { return sum + Number(item.amount || 0); }, 0);
+        document.getElementById('studentDetail').innerHTML = [
+          '<section class="panel">',
+          '<h2>' + escapeHtml(data.student.first_name + ' ' + data.student.last_name) + '</h2>',
+          '<div class="stats">',
+          statLine_('มาเรียน', attendanceSummary.present),
+          statLine_('สาย', attendanceSummary.late),
+          statLine_('ลา', attendanceSummary.leave),
+          statLine_('ขาด', attendanceSummary.absent),
+          statLine_('ยอดออม', savingTotal),
+          statLine_('คะแนนรวม', data.score ? data.score.total : 0),
+          '</div>',
+          '</section>',
+          '<section class="panel"><h3>งานของฉัน</h3>',
+          data.assignments.length ? data.assignments.map(function(item) {
+            return '<article class="card"><p class="muted">' + escapeHtml(item.subject_name || '-') + ' • ' + escapeHtml(item.teacher_name || '-') + '</p><h3>' + escapeHtml(item.title || '-') + '</h3><p class="muted">กำหนดส่ง ' + escapeHtml(item.due_date || '-') + '</p><span class="pill ' + escapeHtml(item.progress ? item.progress.status : 'pending') + '">' + escapeHtml(statusLabel_(item.progress ? item.progress.status : 'pending')) + '</span></article>';
+          }).join('') : '<p class="empty">ยังไม่มีงาน</p>',
+          '</section>'
+        ].join('');
+      }).getStudentPortalData(studentId);
+    }
+
+    async function uploadSelectedFiles_(inputId, moduleName, recordId) {
+      const input = document.getElementById(inputId);
+      const files = Array.from(input.files || []);
+      const uploads = [];
+      for (let i = 0; i < files.length; i += 1) {
+        uploads.push(await uploadSingleFile_(files[i], moduleName, recordId));
+      }
+      return uploads;
+    }
+
+    function uploadSingleFile_(file, moduleName, recordId) {
+      return new Promise(function(resolve, reject) {
+        const reader = new FileReader();
+        reader.onload = function() {
+          const result = String(reader.result || '');
+          const base64 = result.split(',')[1];
+          google.script.run
+            .withSuccessHandler(resolve)
+            .withFailureHandler(function(error) {
+              handleServerError(error);
+              reject(error);
+            })
+            .uploadDriveFile({
+              module: moduleName,
+              record_id: recordId,
+              fileName: file.name,
+              mimeType: file.type,
+              base64: base64
+            });
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function statLine_(label, value) {
+      return '<div class="stat"><h4>' + escapeHtml(String(label)) + '</h4><strong>' + escapeHtml(String(value)) + '</strong></div>';
+    }
+
+    function summarizeAttendance_(rows) {
+      return rows.reduce(function(result, row) {
+        result[row.status] = (result[row.status] || 0) + 1;
+        return result;
+      }, { present: 0, late: 0, leave: 0, absent: 0 });
+    }
+
+    function parseJsonArray_(value) {
+      if (!value) return [];
+      try { return JSON.parse(value); } catch (error) { return []; }
+    }
+
+    function statusButtonClass_(status) {
+      return status === 'checked' || status === 'present' ? 'primary' : 'ghost';
+    }
+
+    function statusLabel_(status) {
+      return {
+        pending: 'ยังไม่ส่ง',
+        submitted: 'ส่งแล้ว',
+        checked: 'ตรวจแล้ว',
+        missing: 'ค้างส่ง',
+        present: 'มา',
+        late: 'สาย',
+        leave: 'ลา',
+        absent: 'ขาด'
+      }[status] || status;
+    }
+
+    function showNotice(message) {
+      const notice = document.getElementById('teacherNotice');
+      notice.textContent = message;
+      notice.classList.add('show');
+      window.setTimeout(function() { notice.classList.remove('show'); }, 2500);
+    }
+
+    function runServer(onSuccess) {
+      return google.script.run
+        .withSuccessHandler(onSuccess)
+        .withFailureHandler(handleServerError);
+    }
+
+    function handleServerError(error) {
+      const message = error && error.message ? error.message : String(error || 'เกิดข้อผิดพลาด');
+      console.error(error);
+      showNotice('เกิดข้อผิดพลาด: ' + message);
+      window.alert('เกิดข้อผิดพลาด: ' + message);
+    }
+
+    function todayString() {
+      return new Date().toISOString().slice(0, 10);
+    }
+
+    function escapeHtml(value) {
+      return String(value == null ? '' : value)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function linkLine_(url) {
+      return '<a href="' + escapeHtml(url) + '" target="_blank" rel="noreferrer">' + escapeHtml(url) + '</a>';
+    }
+  </script>
+</body>
+</html>

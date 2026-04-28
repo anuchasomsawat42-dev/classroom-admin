@@ -1,0 +1,503 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color: #243047;
+  background: #fff7fb;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  overflow-x: hidden;
+  font-family: Arial, Helvetica, sans-serif;
+  background:
+    linear-gradient(90deg, rgba(255, 214, 232, 0.35) 1px, transparent 1px),
+    linear-gradient(180deg, rgba(177, 227, 255, 0.35) 1px, transparent 1px),
+    linear-gradient(135deg, #fff7fb 0%, #edf7ff 42%, #fff8d7 100%);
+  background-size: 28px 28px, 28px 28px, 100% 100%;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+input,
+select,
+textarea {
+  font-size: 16px;
+}
+
+.print-only {
+  display: none;
+}
+
+.print-logo {
+  display: none;
+}
+
+.homeroom-daily-report {
+  display: none;
+}
+
+  @layer components {
+    .icon-button {
+    @apply inline-flex h-10 w-10 items-center justify-center rounded-lg border border-sky-100 bg-white text-sky-600 shadow-sm transition hover:-translate-y-0.5 hover:border-sky-300 hover:bg-sky-50 focus:outline-none focus:ring-2 focus:ring-sky-200;
+    }
+
+    .primary-button {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-sky-600 via-blue-500 to-indigo-400 px-4 py-2.5 text-sm font-semibold text-white shadow-md shadow-sky-200/80 transition hover:-translate-y-0.5 hover:shadow-lg hover:shadow-sky-200 focus:outline-none focus:ring-2 focus:ring-sky-200;
+    }
+
+    .soft-button {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-sky-100 bg-white/95 px-4 py-2.5 text-sm font-semibold text-sky-700 shadow-sm transition hover:-translate-y-0.5 hover:border-sky-300 hover:bg-sky-50 focus:outline-none focus:ring-2 focus:ring-sky-200;
+    }
+
+    .field {
+    @apply w-full rounded-lg border border-sky-100 bg-white/95 px-3 py-2.5 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-sky-300 focus:ring-2 focus:ring-sky-100;
+    }
+
+    .cute-panel {
+    @apply rounded-[1.5rem] border border-white/80 bg-white/95 shadow-panel shadow-sky-100/70 ring-1 ring-white/80 backdrop-blur;
+    }
+
+  .app-shell {
+    background:
+      linear-gradient(90deg, rgba(255, 214, 232, 0.45) 1px, transparent 1px),
+      linear-gradient(180deg, rgba(177, 227, 255, 0.45) 1px, transparent 1px),
+      linear-gradient(135deg, #fff7fb 0%, #e9f8ff 46%, #fff7cf 100%);
+    background-size: 30px 30px, 30px 30px, 100% 100%;
+    overflow-x: hidden;
+  }
+
+    .cute-header {
+    @apply border-b border-white/80 bg-gradient-to-r from-sky-600/95 via-blue-500/90 to-sky-400/85 text-white shadow-sm shadow-sky-200 backdrop-blur;
+    }
+
+    .cute-nav {
+    @apply rounded-[1.25rem] border border-white/80 bg-white/70 p-2 shadow-sm shadow-sky-100 backdrop-blur;
+    }
+
+    .cute-stat {
+    @apply rounded-[1.5rem] border border-white/80 bg-white/95 p-5 shadow-md shadow-sky-100/80 ring-1 ring-white/80 transition hover:-translate-y-1 hover:shadow-lg;
+    }
+
+    .cute-panel thead tr {
+    @apply bg-gradient-to-r from-sky-50 via-blue-50 to-cyan-50;
+    }
+
+    .cute-panel tbody tr {
+    @apply transition hover:bg-sky-50/50;
+    }
+  }
+
+@media (max-width: 767px) {
+  body {
+    background-size: 22px 22px, 22px 22px, 100% 100%;
+  }
+
+  .app-shell {
+    background-size: 22px 22px, 22px 22px, 100% 100%;
+  }
+
+  .cute-header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+  }
+
+  .cute-nav {
+    position: sticky;
+    top: 88px;
+    z-index: 15;
+  }
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 8mm;
+  }
+
+  @page monthly {
+    size: A4 landscape;
+    margin: 8mm;
+  }
+
+  @page homeroom {
+    size: A4 landscape;
+    margin: 5mm;
+  }
+
+  @page homeroomDaily {
+    size: A4 portrait;
+    margin: 10mm;
+  }
+
+  @page saving {
+    size: A4 landscape;
+    margin: 8mm;
+  }
+
+  body {
+    background: white;
+  }
+
+  header,
+  nav,
+  .no-print {
+    display: none !important;
+  }
+
+  main,
+  section,
+  div {
+    box-shadow: none !important;
+  }
+
+  .print-sheet {
+    margin: 0 !important;
+    min-height: 100vh !important;
+    padding: 0 !important;
+    position: relative !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    ring-width: 0 !important;
+  }
+
+  .print-logo {
+    display: block !important;
+    height: 72px !important;
+    left: 0 !important;
+    object-fit: contain !important;
+    position: absolute !important;
+    top: 0 !important;
+    width: 56px !important;
+    z-index: 5 !important;
+  }
+
+  .monthly-report > .mb-3,
+  .saving-report > .mb-3,
+  .homeroom-print > .print-only,
+  .homeroom-monthly-header {
+    min-height: 62px !important;
+    padding-left: 68px !important;
+    padding-top: 4px !important;
+  }
+
+  .homeroom-monthly-header h2 {
+    font-size: 12px !important;
+    line-height: 1.1 !important;
+  }
+
+  .homeroom-monthly-header p {
+    font-size: 9px !important;
+    line-height: 1.1 !important;
+  }
+
+  .monthly-report {
+    page: monthly;
+  }
+
+  .saving-report {
+    page: saving;
+    display: block !important;
+    visibility: visible !important;
+  }
+
+  .monthly-table {
+    min-width: 0 !important;
+    width: 100% !important;
+    font-size: 9px !important;
+    line-height: 1.15 !important;
+  }
+
+  .monthly-table th,
+  .monthly-table td {
+    border-color: #111827 !important;
+    padding: 2px 3px !important;
+  }
+
+  .saving-table {
+    min-width: 0 !important;
+    width: 100% !important;
+    font-size: 9px !important;
+    line-height: 1.15 !important;
+  }
+
+  .saving-table th,
+  .saving-table td {
+    border-color: #111827 !important;
+    padding: 2px 3px !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .homeroom-print {
+    page: homeroom;
+    color: #111827 !important;
+  }
+
+  .homeroom-monthly-table {
+    font-size: 7.4px !important;
+    line-height: 1.08 !important;
+    min-width: 0 !important;
+    table-layout: fixed !important;
+    width: 100% !important;
+  }
+
+  .homeroom-monthly-table th,
+  .homeroom-monthly-table td {
+    border-color: #111827 !important;
+    padding: 0.5px 1px !important;
+    overflow-wrap: anywhere !important;
+    white-space: normal !important;
+    word-break: break-word !important;
+  }
+
+  .homeroom-monthly-table th:first-child,
+  .homeroom-monthly-table td:first-child {
+    width: 14px !important;
+  }
+
+  .homeroom-monthly-table th:nth-child(2),
+  .homeroom-monthly-table td:nth-child(2) {
+    font-size: 8px !important;
+    line-height: 1.08 !important;
+    text-align: left !important;
+    width: 130px !important;
+  }
+
+  .homeroom-print .mt-4 {
+    margin-top: 14px !important;
+  }
+
+  .homeroom-print .mt-5 {
+    margin-top: 20px !important;
+  }
+
+  .homeroom-print .mb-2 {
+    margin-bottom: 2px !important;
+  }
+
+  .homeroom-print .min-h-48 {
+    aspect-ratio: 1 / 1 !important;
+    min-height: 88px !important;
+    width: 92px !important;
+  }
+
+  .homeroom-print .aspect-square {
+    aspect-ratio: 1 / 1 !important;
+  }
+
+  .homeroom-print .max-h-52 {
+    max-height: 92px !important;
+  }
+
+  .homeroom-daily-report {
+    color: #111827 !important;
+    page: homeroomDaily;
+  }
+
+  .homeroom-daily-page {
+    break-after: page;
+    page-break-after: always;
+  }
+
+  .homeroom-daily-page:last-child {
+    break-after: auto;
+    page-break-after: auto;
+  }
+
+  .homeroom-daily-report .print-logo {
+    height: 64px !important;
+    left: 2px !important;
+    top: 2px !important;
+    width: 50px !important;
+  }
+
+  .homeroom-daily-header {
+    min-height: 72px !important;
+    padding-left: 62px !important;
+    padding-top: 4px !important;
+  }
+
+  .homeroom-daily-table,
+  .homeroom-summary-table {
+    font-size: 8px !important;
+    line-height: 1.05 !important;
+  }
+
+  .homeroom-daily-table th,
+  .homeroom-daily-table td,
+  .homeroom-summary-table td {
+    border-color: #111827 !important;
+    padding: 1.5px 2px !important;
+    overflow-wrap: anywhere !important;
+    word-break: break-word !important;
+  }
+
+  .homeroom-daily-report .mt-3 {
+    margin-top: 5px !important;
+  }
+
+  .homeroom-daily-report .mt-4 {
+    margin-top: 8px !important;
+  }
+
+  .homeroom-daily-report .mt-5 {
+    margin-top: 10px !important;
+  }
+
+  .homeroom-daily-report .min-h-40 {
+    min-height: 88px !important;
+  }
+
+  .homeroom-daily-report .max-h-44 {
+    max-height: 84px !important;
+  }
+
+  .homeroom-daily-report .min-h-\[170px\] {
+    min-height: 114px !important;
+  }
+
+  .homeroom-daily-report .aspect-square {
+    aspect-ratio: 1 / 1 !important;
+  }
+
+  .homeroom-print > .mb-4 {
+    display: block !important;
+    margin-bottom: 12px !important;
+    text-align: center !important;
+  }
+
+  .homeroom-print > .mb-4 h2 {
+    display: none !important;
+  }
+
+  .homeroom-print .grid {
+    display: block !important;
+  }
+
+  .homeroom-card {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    margin-bottom: 10px !important;
+    border: 1px solid #111827 !important;
+    border-radius: 0 !important;
+    padding: 10px !important;
+  }
+
+  .homeroom-images {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 6px !important;
+  }
+
+  .homeroom-card img {
+    max-height: 160px !important;
+    object-fit: cover !important;
+  }
+
+  body.printing-monthly * {
+    visibility: hidden !important;
+  }
+
+  body.printing-monthly .monthly-report,
+  body.printing-monthly .monthly-report * {
+    visibility: visible !important;
+  }
+
+  body.printing-monthly .monthly-report {
+    display: block !important;
+    left: 0 !important;
+    margin: 0 !important;
+    opacity: 1 !important;
+    position: absolute !important;
+    top: 0 !important;
+    width: 100% !important;
+  }
+
+  body.printing-homeroom * {
+    visibility: hidden !important;
+  }
+
+  body.printing-homeroom .homeroom-print,
+  body.printing-homeroom .homeroom-print * {
+    visibility: visible !important;
+  }
+
+  body.printing-homeroom .homeroom-print {
+    display: block !important;
+    left: 0 !important;
+    margin: 0 !important;
+    opacity: 1 !important;
+    position: absolute !important;
+    top: 0 !important;
+    width: 100% !important;
+  }
+
+  body.printing-homeroom .monthly-report,
+  body.printing-homeroom .saving-report,
+  body.printing-homeroom .homeroom-daily-report {
+    display: none !important;
+  }
+
+  body.printing-homeroom-daily * {
+    visibility: hidden !important;
+  }
+
+  body.printing-homeroom-daily .homeroom-daily-selected,
+  body.printing-homeroom-daily .homeroom-daily-selected * {
+    visibility: visible !important;
+  }
+
+  body.printing-homeroom-daily .homeroom-daily-selected {
+    display: block !important;
+    left: 0 !important;
+    margin: 0 !important;
+    opacity: 1 !important;
+    position: absolute !important;
+    top: 0 !important;
+    width: 100% !important;
+  }
+
+  body.printing-homeroom-daily .monthly-report,
+  body.printing-homeroom-daily .saving-report,
+  body.printing-homeroom-daily .homeroom-print {
+    display: none !important;
+  }
+
+  body.printing-saving * {
+    visibility: hidden !important;
+  }
+
+  body.printing-saving .monthly-report,
+  body.printing-saving .homeroom-print {
+    display: none !important;
+  }
+
+  body.printing-saving .saving-report,
+  body.printing-saving .saving-report * {
+    visibility: visible !important;
+  }
+
+  body.printing-saving .saving-report {
+    display: block !important;
+    left: 0 !important;
+    margin: 0 !important;
+    opacity: 1 !important;
+    position: absolute !important;
+    top: 0 !important;
+    width: 100% !important;
+  }
+}
